@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Signal Bloom</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="frame">
+        <header class="hud hidden" id="hud" data-testid="hud" aria-live="polite">
+          <div class="hud-group">
+            <span>Score</span>
+            <strong id="scoreValue" data-testid="score-value">0</strong>
+          </div>
+          <div class="hud-group">
+            <span>Combo</span>
+            <strong id="comboValue" data-testid="combo-value">x0</strong>
+          </div>
+          <div class="hud-group">
+            <span>Hull</span>
+            <strong id="healthValue" data-testid="health-value">100</strong>
+          </div>
+          <div class="hud-group">
+            <span>Stability</span>
+            <strong id="stabilityValue" data-testid="stability-value">0%</strong>
+          </div>
+          <div class="hud-group">
+            <span>Time</span>
+            <strong id="timeValue" data-testid="time-value">78.0</strong>
+          </div>
+        </header>
+
+        <div class="stage">
+          <canvas
+            id="arena"
+            data-testid="arena-canvas"
+            width="960"
+            height="600"
+            aria-label="Signal Bloom arena"
+          ></canvas>
+
+          <div class="flash-overlay" id="flashOverlay" aria-hidden="true"></div>
+          <div class="combo-burst hidden" id="comboBurst" aria-hidden="true"></div>
+
+          <section class="overlay panel" id="startScreen" data-testid="start-screen">
+            <p class="eyebrow">Static browser game prototype</p>
+            <h1>Signal Bloom</h1>
+            <p class="lede">
+              Pilot a pulse drone through a collapsing arena. Trigger signal blooms,
+              chain combos, and survive hostile waves long enough to stabilize the field.
+            </p>
+            <div class="instructions">
+              <p><strong>Move:</strong> <kbd>WASD</kbd> or <kbd>Arrow Keys</kbd></p>
+              <p><strong>Pulse:</strong> <kbd>Space</kbd> or tap <strong>Pulse</strong></p>
+              <p><strong>Win:</strong> reach <strong>100% stability</strong> before the timer ends</p>
+              <p><strong>Lose:</strong> hull hits zero or the arena destabilizes</p>
+            </div>
+            <button class="primary" id="startButton" data-testid="start-button" type="button">
+              Begin Run
+            </button>
+          </section>
+
+          <section class="overlay panel hidden" id="endScreen" data-testid="end-screen">
+            <p class="eyebrow" id="endEyebrow">Run complete</p>
+            <h2 id="endTitle" data-testid="end-title">Arena stabilized</h2>
+            <p class="lede" id="endSummary">The pulse field held.</p>
+            <div class="summary-grid">
+              <div>
+                <span>Final Score</span>
+                <strong id="finalScore">0</strong>
+              </div>
+              <div>
+                <span>Peak Combo</span>
+                <strong id="finalCombo">x0</strong>
+              </div>
+              <div>
+                <span>Stability</span>
+                <strong id="finalStability">0%</strong>
+              </div>
+              <div>
+                <span>Time Left</span>
+                <strong id="finalTime">0.0</strong>
+              </div>
+            </div>
+            <button class="primary" id="restartButton" data-testid="restart-button" type="button">
+              Restart Run
+            </button>
+          </section>
+        </div>
+
+        <section class="controls" aria-label="Touch controls">
+          <div class="dpad">
+            <button class="control up" data-control="up" type="button">Up</button>
+            <button class="control left" data-control="left" type="button">Left</button>
+            <button class="control right" data-control="right" type="button">Right</button>
+            <button class="control down" data-control="down" type="button">Down</button>
+          </div>
+          <button class="control pulse" data-control="pulse" type="button">Pulse</button>
+        </section>
+      </section>
+    </main>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
